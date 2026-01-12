@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+.python-version
+venv/
+env/
+.venv/
+
+# Meson build
+builddir/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# GNOME/GTK
+*.gresource
+gschemas.compiled
+
+# OS
+.DS_Store
+Thumbs.db

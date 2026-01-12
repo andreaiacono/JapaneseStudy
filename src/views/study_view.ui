@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- Content container -->
+  <object class="GtkBox" id="study_view_content">
+    <property name="orientation">vertical</property>
+    <property name="spacing">20</property>
+    <property name="margin-top">20</property>
+    <property name="margin-bottom">20</property>
+    <property name="margin-start">20</property>
+    <property name="margin-end">20</property>
+
+    <!-- Character Type Selector -->
+    <child>
+      <object class="GtkBox" id="type_box">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">10</property>
+        <property name="halign">center</property>
+
+        <child>
+          <object class="GtkLabel">
+            <property name="label">Character Type:</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkDropDown" id="type_dropdown">
+            <property name="model">
+              <object class="GtkStringList">
+                <items>
+                  <item>Hiragana</item>
+                  <item>Katakana</item>
+                  <item>Kanji N5</item>
+                  <item>Kanji N4</item>
+                </items>
+              </object>
+            </property>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <!-- Progress Label -->
+    <child>
+      <object class="GtkLabel" id="progress_label">
+        <property name="label">Character 1 of 46</property>
+        <style>
+          <class name="dim-label"/>
+        </style>
+      </object>
+    </child>
+
+    <!-- Character Display Card -->
+    <child>
+      <object class="AdwClamp" id="char_card">
+        <property name="maximum-size">600</property>
+        <property name="child">
+          <object class="GtkBox" id="card_box">
+            <property name="orientation">vertical</property>
+            <property name="spacing">20</property>
+            <property name="margin-top">30</property>
+            <property name="margin-bottom">30</property>
+            <property name="margin-start">40</property>
+            <property name="margin-end">40</property>
+
+            <!-- Large Character Display -->
+            <child>
+              <object class="GtkLabel" id="char_label">
+                <property name="label"></property>
+                <style>
+                  <class name="title-1"/>
+                  <class name="character-display"/>
+                </style>
+              </object>
+            </child>
+
+            <!-- Meaning/Romaji Label -->
+            <child>
+              <object class="GtkLabel" id="meaning_label">
+                <property name="label"></property>
+                <style>
+                  <class name="title-3"/>
+                </style>
+              </object>
+            </child>
+
+            <!-- Readings Section (dynamically populated) -->
+            <child>
+              <object class="GtkBox" id="readings_box">
+                <property name="orientation">vertical</property>
+                <property name="spacing">10</property>
+                <property name="margin-top">20</property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </child>
+
+    <!-- Navigation Buttons -->
+    <child>
+      <object class="GtkBox" id="nav_box">
+        <property name="orientation">horizontal</property>
+        <property name="spacing">10</property>
+        <property name="halign">center</property>
+        <property name="margin-top">20</property>
+
+        <child>
+          <object class="GtkButton" id="prev_button">
+            <property name="label">Previous</property>
+          </object>
+        </child>
+
+        <child>
+          <object class="GtkButton" id="next_button">
+            <property name="label">Next</property>
+            <style>
+              <class name="suggested-action"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

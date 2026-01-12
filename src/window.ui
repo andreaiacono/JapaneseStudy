@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- Window content container -->
+  <object class="GtkBox" id="window_content">
+    <property name="orientation">vertical</property>
+
+    <!-- Header Bar -->
+    <child>
+      <object class="AdwHeaderBar" id="header_bar">
+        <!-- View Switcher as title widget -->
+        <property name="title-widget">
+          <object class="AdwViewSwitcher" id="view_switcher">
+            <property name="policy">wide</property>
+          </object>
+        </property>
+
+        <!-- Menu button -->
+        <child type="end">
+          <object class="GtkMenuButton" id="menu_button">
+            <property name="icon-name">open-menu-symbolic</property>
+            <property name="tooltip-text">Main Menu</property>
+            <property name="menu-model">primary_menu</property>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <!-- View Stack (views added programmatically) -->
+    <child>
+      <object class="AdwViewStack" id="stack">
+        <property name="vexpand">true</property>
+      </object>
+    </child>
+  </object>
+
+  <menu id="primary_menu">
+    <section>
+      <item>
+        <attribute name="label">_Keyboard Shortcuts</attribute>
+        <attribute name="action">win.show-help-overlay</attribute>
+      </item>
+      <item>
+        <attribute name="label">_About Japanese Study</attribute>
+        <attribute name="action">app.about</attribute>
+      </item>
+    </section>
+  </menu>
+</interface>

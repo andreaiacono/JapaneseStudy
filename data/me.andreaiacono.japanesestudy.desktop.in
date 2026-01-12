@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=japanesestudy
+Exec=japanesestudy
+Icon=me.andreaiacono.japanesestudy
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true

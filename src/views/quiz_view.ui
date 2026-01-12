@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+
+  <!-- Content container -->
+  <object class="GtkBox" id="quiz_view_content">
+    <property name="orientation">vertical</property>
+    <property name="spacing">20</property>
+    <property name="margin-top">20</property>
+    <property name="margin-bottom">20</property>
+    <property name="margin-start">20</property>
+    <property name="margin-end">20</property>
+
+    <!-- Setup Box -->
+    <child>
+      <object class="GtkBox" id="setup_box">
+        <property name="orientation">vertical</property>
+        <property name="spacing">20</property>
+
+        <!-- Title -->
+        <child>
+          <object class="GtkLabel">
+            <property name="label">Quiz Setup</property>
+            <style>
+              <class name="title-1"/>
+            </style>
+          </object>
+        </child>
+
+        <!-- Character Type Selection -->
+        <child>
+          <object class="AdwPreferencesGroup" id="type_group">
+            <property name="title">Select Character Types</property>
+
+            <child>
+              <object class="AdwActionRow" id="hiragana_row">
+                <property name="title">Hiragana</property>
+                <child type="suffix">
+                  <object class="GtkSwitch" id="hiragana_switch">
+                    <property name="active">true</property>
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+                <property name="activatable-widget">hiragana_switch</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwActionRow" id="katakana_row">
+                <property name="title">Katakana</property>
+                <child type="suffix">
+                  <object class="GtkSwitch" id="katakana_switch">
+                    <property name="active">false</property>
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+                <property name="activatable-widget">katakana_switch</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwActionRow" id="n5_row">
+                <property name="title">Kanji N5</property>
+                <child type="suffix">
+                  <object class="GtkSwitch" id="n5_switch">
+                    <property name="active">false</property>
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+                <property name="activatable-widget">n5_switch</property>
+              </object>
+            </child>
+
+            <child>
+              <object class="AdwActionRow" id="n4_row">
+                <property name="title">Kanji N4</property>
+                <child type="suffix">
+                  <object class="GtkSwitch" id="n4_switch">
+                    <property name="active">false</property>
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+                <property name="activatable-widget">n4_switch</property>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- Number of Questions -->
+        <child>
+          <object class="AdwPreferencesGroup" id="questions_group">
+            <property name="title">Number of Questions</property>
+
+            <child>
+              <object class="AdwActionRow" id="questions_row">
+                <property name="title">Questions</property>
+                <child type="suffix">
+                  <object class="GtkSpinButton" id="questions_spin">
+                    <property name="valign">center</property>
+                    <property name="adjustment">
+                      <object class="GtkAdjustment">
+                        <property name="lower">5</property>
+                        <property name="upper">50</property>
+                        <property name="step-increment">5</property>
+                        <property name="value">10</property>
+                      </object>
+                    </property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- Start Button -->
+        <child>
+          <object class="GtkButton" id="start_button">
+            <property name="label">Start Quiz</property>
+            <property name="halign">center</property>
+            <style>
+              <class name="pill"/>
+              <class name="suggested-action"/>
+            </style>
+          </object>
+        </child>
+      </object>
+    </child>
+
+    <!-- Quiz Box -->
+    <child>
+      <object class="GtkBox" id="quiz_box">
+        <property name="orientation">vertical</property>
+        <property name="spacing">20</property>
+        <property name="visible">false</property>
+
+        <!-- Progress Bar -->
+        <child>
+          <object class="GtkProgressBar" id="progress_bar">
+            <property name="show-text">false</property>
+          </object>
+        </child>
+
+        <!-- Score Label -->
+        <child>
+          <object class="GtkLabel" id="score_label">
+            <property name="label">Score: 0/0 | Question 1/10</property>
+            <style>
+              <class name="title-4"/>
+            </style>
+          </object>
+        </child>
+
+        <!-- Question Card -->
+        <child>
+          <object class="AdwClamp" id="question_clamp">
+            <property name="maximum-size">600</property>
+            <child>
+              <object class="GtkBox" id="question_card_box">
+                <property name="orientation">vertical</property>
+                <property name="spacing">20</property>
+                <property name="margin-top">30</property>
+                <property name="margin-bottom">30</property>
+                <property name="margin-start">40</property>
+                <property name="margin-end">40</property>
+
+                <!-- Question Prompt -->
+                <child>
+                  <object class="GtkLabel" id="question_label">
+                    <property name="label">What is this character?</property>
+                    <property name="wrap">true</property>
+                    <style>
+                      <class name="title-3"/>
+                      <class name="japanese-text"/>
+                    </style>
+                  </object>
+                </child>
+
+                <!-- Character Display -->
+                <child>
+                  <object class="GtkLabel" id="quiz_char_label">
+                    <property name="label"></property>
+                    <style>
+                      <class name="character-display"/>
+                    </style>
+                  </object>
+                </child>
+
+                <!-- Audio Play Button -->
+                <child>
+                  <object class="GtkButton" id="audio_button">
+                    <property name="icon-name">media-playback-start-symbolic</property>
+                    <property name="halign">center</property>
+                    <property name="visible">false</property>
+                    <style>
+                      <class name="pill"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+
+        <!-- Answer Buttons (dynamically populated) -->
+        <child>
+          <object class="GtkBox" id="answers_box">
+            <property name="orientation">vertical</property>
+            <property name="spacing">10</property>
+            <property name="halign">center</property>
+          </object>
+        </child>
+
+        <!-- Feedback Label -->
+        <child>
+          <object class="GtkLabel" id="feedback_label">
+            <property name="label"></property>
+            <property name="use-markup">true</property>
+            <style>
+              <class name="title-4"/>
+              <class name="japanese-text"/>
+            </style>
+          </object>
+        </child>
+
+        <!-- Navigation Buttons -->
+        <child>
+          <object class="GtkBox" id="nav_box">
+            <property name="orientation">horizontal</property>
+            <property name="spacing">10</property>
+            <property name="halign">center</property>
+
+            <child>
+              <object class="GtkButton" id="next_button">
+                <property name="label">Next Question</property>
+                <property name="visible">false</property>
+                <style>
+                  <class name="suggested-action"/>
+                </style>
+              </object>
+            </child>
+
+            <child>
+              <object class="GtkButton" id="quit_button">
+                <property name="label">Quit Quiz</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
